@@ -1,1 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>SelfMaster</title>
 
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090909;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 24px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292929;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #ef3038;
+}
+
+.version {
+  color: #aaa;
+  font-size: 11px;
+  border: 1px solid #444;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+.welcome {
+  margin: 15px 0 22px;
+}
+
+.welcome h2 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.welcome p {
+  color: #999;
+  font-size: 13px;
+}
+
+.card {
+  background: linear-gradient(145deg,#1d1d1d,#101010);
+  border: 1px solid #333;
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.streak-card {
+  text-align: center;
+  padding: 27px 15px;
+  border-color: #64272a;
+  background: linear-gradient(145deg,#301517,#111);
+}
+
+.small-title {
+  font-size: 12px;
+  color: #bbb;
+  letter-spacing: 2px;
+}
+
+.streak-number {
+  font-size: 64px;
+  font-weight: 900;
+  margin: 15px 0 5px;
+  color: #ff454d;
+}
+
+.streak-caption {
+  color: #ccc;
+  font-size: 13px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.stat {
+  background: #191919;
+  border: 1px solid #333;
+  padding: 17px;
+  border-radius: 14px;
+}
+
+.stat p {
+  font-size: 11px;
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+.stat h3 {
+  font-size: 27px;
+  color: #eee;
+}
+
+.stat h3 span {
+  color: #e9444b;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.primary {
+  background: linear-gradient(100deg,#b71924,#f0444c);
+  color: white;
+  width: 100%;
+  margin-top: 17px;
+}
+
+.secondary {
+  background: #292929;
+  color: #eee;
+  width: 100%;
+  margin-top: 10px;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.section-title {
+  font-size: 17px;
+  margin-bottom: 17px;
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.calendar-head h3 {
+  font-size: 16px;
+}
+
+.nav-btn {
+  background: #292929;
+  color: white;
+  padding: 9px 14px;
+}
+
+.weekdays, .calendar {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 7px;
+  text-align: center;
+}
+
+.weekdays div {
+  font-size: 11px;
+  color: #999;
+  padding-bottom: 9px;
+}
+
+.day {
+  aspect-ratio: 1;
+  background: #242424;
+  color: #ddd;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  border: 1px solid transparent;
+}
+
+.day.done {
+  background: #54191d;
+  color: #fff;
+  border-color: #ed424b;
+}
+
+.day.today {
+  border: 1px solid #ddd;
+}
+
+.day.future {
+  opacity: .25;
+}
+
+.day.empty {
+  background: transparent;
+}
+
+.legend {
+  display: flex;
+  gap: 18px;
+  margin-top: 17px;
+  font-size: 11px;
+  color: #aaa;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 5px;
+}
+
+.red { background: #ed424b; }
+.grey { background: #444; }
+
+.progress-track {
+  height: 9px;
+  background: #333;
+  border-radius: 20px;
+  margin-top: 13px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#a91520,#ff555c);
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 10px;
+}
+
+.quote {
+  text-align: center;
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.quote strong {
+  color: #ef444b;
+}
+
+footer {
+  text-align: center;
+  color: #666;
+  padding: 20px;
+  font-size: 11px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #292929;
+  border: 1px solid #555;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  display: none;
+  z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SELF<span>MASTER</span></div>
+  <div class="version">VERSION 1.0</div>
+</header>
+
+<main class="container">
+
+  <div class="welcome">
+    <h2>Welcome Back 👋</h2>
+    <p>Build consistency. Celebrate your progress.</p>
+  </div>
+
+  <section class="card streak-card">
+    <div class="small-title">CURRENT STREAK</div>
+    <div class="streak-number" id="streak">0</div>
+    <div class="streak-caption">Consecutive completed days</div>
+    <button class="primary" id="markBtn" onclick="toggleToday()">
+      ✓ MARK TODAY COMPLETE
+    </button>
+    <button class="secondary" id="undoBtn" onclick="undoToday()">
+      Undo today's mark
+    </button>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <p>🏆 BEST STREAK</p>
+      <h3 id="best">0 <span>Days</span></h3>
+    </div>
+    <div class="stat">
+      <p>📅 COMPLETED DAYS</p>
+      <h3 id="total">0</h3>
+    </div>
+  </div>
+
+  <section class="card">
+    <h3 class="section-title">Monthly Progress</h3>
+    <div class="progress-info">
+      <span>Completion rate</span>
+      <span id="percentage">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="calendar-head">
+      <button class="nav-btn" onclick="changeMonth(-1)">❮</button>
+      <h3 id="monthName">Month</h3>
+      <button class="nav-btn" onclick="changeMonth(1)">❯</button>
+    </div>
+
+    <div class="weekdays">
+      <div>MON</div>
+      <div>TUE</div>
+      <div>WED</div>
+      <div>THU</div>
+      <div>FRI</div>
+      <div>SAT</div>
+      <div>SUN</div>
+    </div>
+
+    <div class="calendar" id="calendar"></div>
+
+    <div class="legend">
+      <span><i class="dot red"></i>Completed</span>
+      <span><i class="dot grey"></i>Not marked</span>
+    </div>
+  </section>
+
+  <section class="card quote">
+    <strong>YOUR JOURNEY, YOUR PACE.</strong>
+    <br>
+    Small consistent steps matter.
+    <br>
+    Progress is more important than perfection.
+  </section>
+
+</main>
+
+<footer>
+  SEL FMASTER • PERSONAL PROGRESS TRACKER
+  <br><br>
+  Your data stays on this device.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "selfmaster_v1";
+
+let saved = {};
+
+try {
+  saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+} catch(e) {
+  saved = {};
+}
+
+let completed = new Set(
+  Array.isArray(saved.completed) ? saved.completed : []
+);
+
+let viewDate = new Date();
+viewDate = new Date(
+  viewDate.getFullYear(),
+  viewDate.getMonth(),
+  1
+);
+
+function dateKey(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth()+1).padStart(2,"0");
+  const d = String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+
+function parseDate(key) {
+  const [y,m,d] = key.split("-").map(Number);
+  return new Date(y,m-1,d);
+}
+
+function todayKey() {
+  return dateKey(new Date());
+}
+
+function save() {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({
+      completed: [...completed]
+    })
+  );
+}
+
+function getStreak() {
+  let check = new Date();
+  const today = dateKey(check);
+
+  if (!completed.has(today)) {
+    check.setDate(check.getDate()-1);
+  }
+
+  let count = 0;
+
+  while(completed.has(dateKey(check))) {
+    count++;
+    check.setDate(check.getDate()-1);
+  }
+
+  return count;
+}
+
+function getBestStreak() {
+  const dates = [...completed].sort();
+  let best = 0;
+  let current = 0;
+  let previous = null;
+
+  for(const key of dates) {
+    const currentDate = parseDate(key);
+
+    if(previous) {
+      const difference =
+        (currentDate - previous) / 86400000;
+
+      if(difference === 1) {
+        current++;
+      } else {
+        current = 1;
+      }
+    } else {
+      current = 1;
+    }
+
+    best = Math.max(best,current);
+    previous = currentDate;
+  }
+
+  return best;
+}
+
+function renderStats() {
+  const today = todayKey();
+
+  document.getElementById("streak").textContent =
+    getStreak();
+
+  document.getElementById("best").innerHTML =
+    getBestStreak() + " <span>Days</span>";
+
+  document.getElementById("total").textContent =
+    completed.size;
+
+  const isDone = completed.has(today);
+
+  document.getElementById("markBtn").textContent =
+    isDone ? "✓ COMPLETED TODAY" : "✓ MARK TODAY COMPLETE";
+
+  document.getElementById("markBtn").disabled = isDone;
+
+  document.getElementById("undoBtn").disabled = !isDone;
+}
+
+function renderProgress() {
+  const now = new Date();
+
+  const daysPassed = now.getDate();
+
+  let count = 0;
+
+  for(let i=1;i<=daysPassed;i++) {
+    const key = dateKey(
+      new Date(now.getFullYear(),now.getMonth(),i)
+    );
+
+    if(completed.has(key)) count++;
+  }
+
+  const percent = Math.round(
+    (count/daysPassed)*100
+  );
+
+  document.getElementById("percentage").textContent =
+    percent+"%";
+
+  document.getElementById("progress").style.width =
+    percent+"%";
+}
+
+function renderCalendar() {
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+
+  document.getElementById("monthName").textContent =
+    viewDate.toLocaleDateString("en-US",{
+      month:"long",
+      year:"numeric"
+    });
+
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+
+  let firstDay = new Date(year,month,1).getDay();
+  firstDay = (firstDay+6)%7;
+
+  const totalDays = new Date(year,month+1,0).getDate();
+
+  const today = todayKey();
+
+  for(let i=0;i<firstDay;i++) {
+    const empty = document.createElement("div");
+    empty.className = "day empty";
+    calendar.appendChild(empty);
+  }
+
+  for(let day=1;day<=totalDays;day++) {
+    const date = new Date(year,month,day);
+    const key = dateKey(date);
+
+    const cell = document.createElement("div");
+    cell.className = "day";
+    cell.textContent = day;
+
+    if(completed.has(key)) {
+      cell.classList.add("done");
+      cell.textContent = "✓";
+      cell.title = `Completed: ${day}`;
+    }
+
+    if(key === today) {
+      cell.classList.add("today");
+    }
+
+    if(date > new Date(
+      new Date().getFullYear(),
+      new Date().getMonth(),
+      new Date().getDate()
+    )) {
+      cell.classList.add("future");
+    }
+
+    calendar.appendChild(cell);
+  }
+}
+
+function changeMonth(amount) {
+  const next = new Date(
+    viewDate.getFullYear(),
+    viewDate.getMonth()+amount,
+    1
+  );
+
+  const now = new Date();
+
+  if(next > new Date(now.getFullYear(),now.getMonth(),1)) {
+    return;
+  }
+
+  viewDate = next;
+  renderCalendar();
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  setTimeout(() => {
+    toast.style.display = "none";
+  },2200);
+}
+
+function toggleToday() {
+  const key = todayKey();
+
+  if(completed.has(key)) return;
+
+  completed.add(key);
+
+  save();
+  render();
+
+  showToast("Today's progress saved!");
+}
+
+function undoToday() {
+  const key = todayKey();
+
+  if(!completed.has(key)) return;
+
+  if(!confirm("Undo today's completion?")) return;
+
+  completed.delete(key);
+
+  save();
+  render();
+
+  showToast("Today's mark was undone.");
+}
+
+function render() {
+  renderStats();
+  renderProgress();
+  renderCalendar();
+}
+
+render();
+</script>
+
+</body>
+  </html>
